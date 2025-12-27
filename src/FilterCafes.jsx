@@ -1,4 +1,13 @@
-import { metroRuOptions } from "./normalizator/metro";
+/* import { metroRuOptions } from "./normalizator/metro"; */  // нормализация оказалась не нужна
+
+export const metroOptions = [
+  { name: "Арбатская", value: "Arbat" },
+  { name: "Александровский сад", value: "Alexanders Garden" },
+  { name: "Московская", value: "Moscow" },
+  { name: "Парк Культуры", value: "Culture" },
+  { name: "Театральная", value: "Theater" },
+];
+
 
 const FilterCafes = ({ value, onChange }) => {
     return (
@@ -9,9 +18,9 @@ const FilterCafes = ({ value, onChange }) => {
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
             >
-                <option value="all">Все</option>
+                <option value="All">Все</option>
 
-                {metroRuOptions.map(({ name, value }) => (
+                {metroOptions.map(({ name, value }) => (
                     <option key={value} value={value}>
                         {name}
                     </option>
